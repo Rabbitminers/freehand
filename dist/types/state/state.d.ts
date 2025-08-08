@@ -1,0 +1,56 @@
+import * as React from 'react';
+import type { Doc, DrawShape, DrawStyles, State } from 'types';
+import { TLPinchEventHandler, TLPointerEventHandler, TLShapeUtilsMap, TLWheelEventHandler } from '@tldraw/core';
+import { StateManager } from 'rko';
+import type { StateSelector } from 'zustand';
+export declare const shapeUtils: TLShapeUtilsMap<DrawShape>;
+export declare const initialDoc: Doc;
+export declare const defaultStyle: DrawStyles;
+export declare const initialState: State;
+export declare const context: React.Context<AppState>;
+export declare class AppState extends StateManager<State> {
+    shapeUtils: TLShapeUtilsMap<DrawShape>;
+    log: boolean;
+    currentStroke: {
+        startTime: number;
+    };
+    onReady: () => void;
+    cleanup: (state: State) => State;
+    onPointerDown: TLPointerEventHandler;
+    onPointerMove: TLPointerEventHandler;
+    onPointerUp: TLPointerEventHandler;
+    pinchZoom: (point: number[], delta: number[], zoom: number) => this;
+    onPinchEnd: TLPinchEventHandler;
+    onPinch: TLPinchEventHandler;
+    onPan: TLWheelEventHandler;
+    togglePanelOpen: () => void;
+    createDrawingShape: (point: number[]) => this;
+    updateDrawingShape: (point: number[], pressure: number) => {
+        id: string;
+        point: number[];
+        points: number[][];
+    } | undefined;
+    completeDrawingShape: () => this;
+    centerShape: (id: string) => void;
+    replayShape: (points: number[][]) => void;
+    addShape: (shape: Partial<DrawShape>, point?: [number, number]) => DrawShape;
+    erase: (point: number[]) => this;
+    eraseAll: () => this;
+    startStyleUpdate: () => this;
+    patchStyleForAllShapes: (style: Partial<DrawStyles>) => this;
+    patchStyle: (style: Partial<DrawStyles>) => this;
+    finishStyleUpdate: () => this;
+    setNextStyleForAllShapes: (style: Partial<DrawStyles>) => this;
+    resetStyle: (prop: keyof DrawStyles) => this;
+    zoomToContent: () => this;
+    resetStyles: () => this;
+    copyStyles: () => void;
+    copySvg: () => string;
+    resetDoc: () => this;
+    onPinchStart: TLPinchEventHandler;
+    selectDrawingTool: () => void;
+    selectErasingTool: () => void;
+}
+export declare const app: AppState;
+export declare function useAppState(): State;
+export declare function useAppState<K>(selector: StateSelector<State, K>): K;

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../src/styles.css"],
+  "sourcesContent": ["*,\nhtml {\n  box-sizing: border-box;\n}\n\nbody {\n  font-family: 'Recursive';\n  font-size: 13px;\n}\n\nspan[role='label'] {\n  user-select: none;\n}\n\n.app {\n  position: fixed;\n  top: 0;\n  right: 0;\n  bottom: 0;\n  left: 0;\n  overflow: hidden;\n}\n"],
+  "mappings": ";AAAA;AAAA;AAEE;AAAA;AAGF;AACE;AACA;AAAA;AAGF;AACE;AAAA;AAGF;AACE;AACA;AACA;AACA;AACA;AACA;AAAA;",
+  "names": []
+}
